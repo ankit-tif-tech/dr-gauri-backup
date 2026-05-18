@@ -1,0 +1,116 @@
+:root {
+  --diameter: 800px;
+  --radius: calc(var(--diameter) / 2);
+  --line-color-upper: #4285f4;
+  --line-color-lower: #eee;
+}
+
+.main-container {
+  height: 600vh;
+  background: #fff;
+  overflow-x: hidden;
+}
+
+.arc-upper,
+.arc-lower {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: var(--diameter);
+  height: var(--radius);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.arc-upper {
+  transform: translate(-50%, -100%);
+  border: 2px dashed var(--line-color-upper);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.arc-lower {
+  transform: translate(-50%, 0%);
+  border: 1px solid var(--line-color-lower);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.upper-wrapper,
+.lower-wrapper {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: var(--radius); /* Height matches radius variable */
+}
+
+.upper-wrapper {
+  bottom: 0;
+  transform-origin: bottom center;
+}
+
+.lower-wrapper {
+  top: 0;
+  transform-origin: top center;
+}
+
+/* Card/Content positioning remains relative to the line */
+.image-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%); /* Centers on upper line */
+  width: 120px;
+  height: 150px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5px;
+}
+
+.lower-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform: translate(-50%, 50%); /* Centers on lower line */
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.icon-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #4285f4;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.icon-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.text-box h3 {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  color: #333;
+}
+
+.text-box p {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #666;
+}

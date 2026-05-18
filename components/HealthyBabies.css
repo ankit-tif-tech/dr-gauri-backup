@@ -1,0 +1,139 @@
+/* Mobile Image Container - ensure it's the positioning context */
+.mobile-image-container {
+  position: relative;
+  width: 100%;
+  overflow: visible; /* Changed from hidden to visible */
+  border-radius: 20px 20px 0 0;
+  min-height: 400px; /* Add minimum height */
+}
+
+.mobile-slider-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Navigation Buttons - Fixed positioning */
+.mobile-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100; /* Increased z-index */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+  outline: none;
+  -webkit-tap-highlight-color: transparent; /* Remove tap highlight on mobile */
+}
+
+.mobile-nav-btn:active {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translateY(-50%) scale(0.95);
+}
+
+.mobile-nav-btn.prev {
+  left: 16px;
+}
+
+.mobile-nav-btn.next {
+  right: 16px;
+}
+
+.mobile-nav-btn svg {
+  width: 24px;
+  height: 24px;
+  pointer-events: none; /* Ensure SVG doesn't interfere with clicks */
+}
+
+/* Text Overlay - ensure it doesn't block buttons */
+.mobile-text-overlay {
+  position: absolute;
+  bottom: 58px;
+  left: 16px;
+  right: 16px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 20px;
+  padding-bottom: 50px;
+  border-radius: 20px;
+  z-index: 3; /* Keep lower than buttons */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  pointer-events: none; /* Allow clicks to pass through to buttons underneath */
+}
+
+.mobile-text-overlay p {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0;
+  text-align: left;
+  pointer-events: auto; /* Re-enable for text selection if needed */
+}
+
+/* Mobile wrapper - ensure proper stacking context */
+.mobile-slider-wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  isolation: isolate; /* Create new stacking context */
+}
+
+/* Remove the old conflicting .mobile-nav-arrow styles completely */
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .mobile-nav-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mobile-nav-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mobile-nav-btn.prev {
+    left: 12px;
+  }
+
+  .mobile-nav-btn.next {
+    right: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mobile-nav-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mobile-nav-btn.prev {
+    left: 10px;
+  }
+
+  .mobile-nav-btn.next {
+    right: 10px;
+  }
+}

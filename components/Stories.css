@@ -1,0 +1,302 @@
+.stories-section {
+  padding: 0;
+  margin: 0 0 100px 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.stories-image-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.stories-images-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.stories-image {
+  width: 100%;
+  display: block;
+}
+
+.stories-image-desktop {
+  display: block;
+}
+
+.stories-image-mobile {
+  display: none;
+}
+
+.stories-image-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stories-image-stage {
+  position: relative;
+  z-index: 1;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+}
+
+.stories-image-stage.slide-up {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.stories-image-audience {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.8s ease-out 0.8s, opacity 0.8s ease-out 0.8s;
+  z-index: 2;
+}
+
+.stories-image-audience.slide-up-delayed {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.stories-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 100px;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0.4) 40%,
+    rgba(0, 0, 0, 0.2) 60%,
+    transparent 100%
+  );
+  overflow: hidden;
+}
+
+.stories-content-left {
+  flex: 1;
+  max-width: 60%;
+  color: #fff;
+}
+
+.stories-title {
+  font-size: 42px;
+  font-weight: bold;
+  color: #fff;
+  color: #e62a27;
+  margin: 0 0 16px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.stories-divider {
+  border: none;
+  border-top: 1px solid #fff;
+  margin: 16px 0;
+  width: 100%;
+  max-width: 500px;
+}
+
+.stories-description {
+  font-size: 18px;
+  color: #fff;
+  margin: 0;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  line-height: 1.6;
+}
+
+.stories-play-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(200px);
+  opacity: 0;
+  transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+}
+
+.stories-play-right.slide-in {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.stories-play-button {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 0;
+}
+
+.stories-play-button:hover {
+  background: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.stories-play-button:active {
+  transform: scale(0.95);
+}
+
+.stories-play-icon {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .stories-section {
+    padding: 0;
+    margin: 0 0 50px 0;
+  }
+
+  .stories-image-container {
+    position: relative;
+    width: 100%;
+  }
+
+  .stories-images-wrapper {
+    display: none;
+  }
+
+  .stories-image-desktop {
+    display: none;
+  }
+
+  .stories-image-mobile {
+    display: block;
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .stories-image-background,
+  .stories-image-stage,
+  .stories-image-audience {
+    display: none;
+  }
+
+  .stories-overlay {
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    background: transparent;
+    min-height: 500px;
+  }
+
+  .stories-content-left {
+    position: relative;
+    top: auto;
+    left: auto;
+    max-width: 100%;
+    width: 100%;
+    z-index: 2;
+    margin-bottom: 20px;
+  }
+
+  .stories-title {
+    font-size: 36px;
+    margin-bottom: 8px;
+    line-height: 1.3;
+    font-weight: 700;
+    width: 90%;
+  }
+
+  .stories-description {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0;
+    width: 90% ;
+  }
+
+  .stories-divider {
+    max-width: 150px;
+    margin: 8px 0;
+    width: 100%;
+  }
+
+  .stories-play-right {
+    position: absolute;
+    top: 100px;
+    right: 20px;
+    width: auto;
+    justify-content: center;
+    transform: translateX(0);
+    opacity: 1;
+    z-index: 3;
+    transition: none;
+  }
+
+  .stories-play-icon {
+    max-width: 60px;
+    height: auto;
+  }
+}
+/* -------------widht maximum of 440 ------------------- */
+/* Add this to ensure mobile image has proper height */
+@media (max-width: 480px) {
+  .stories-section {
+    margin: 0 0 40px 0;
+    height: 660px;
+    position: relative;
+  }
+
+  .stories-image-container {
+    position: relative;
+    width: 100%;
+    height: 660px;
+  }
+
+  .stories-image-mobile {
+    display: block;
+    width: 100%;
+    height: 660px;
+    object-fit: cover; /* This ensures the image covers the area properly */
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .stories-overlay {
+    padding: 15px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    background: transparent;
+    height: 660px;
+    position: relative;
+  }
+}
+.stories-image-audience {
+  opacity: 0;
+  transform: translateY(80px);
+  transition: all 0.8s ease;
+}
+
+.slide-up-delayed {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 1s; /* increase delay */
+}

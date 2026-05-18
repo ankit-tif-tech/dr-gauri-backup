@@ -1,0 +1,227 @@
+.healthy-life-section {
+  padding: 80px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.healthy-life-title {
+  font-size: 62px;
+  font-weight: 500;
+  margin-bottom: 40px;
+  text-align: left;
+  color: #333333;
+}
+
+.highlight-red {
+  color: #e63946;
+  font-weight: bold;
+}
+
+.healthy-life-container {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.healthy-life-wrapper {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.healthy-life-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  gap: 20px;
+  will-change: transform;
+}
+
+.healthy-life-card {
+  flex: 0 0 calc((100% - 20px) / 1.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.healthy-life-image {
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+}
+
+.healthy-life-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.healthy-life-content {
+  padding: 15px 0 0 0;
+}
+
+.healthy-life-title-text {
+  font-size: 1.1rem;
+  color: #333;
+  line-height: 1.5;
+}
+
+.healthy-life-slider-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.healthy-life-slider-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.healthy-life-slider-arrow:hover {
+  background: #f5f5f5;
+  border-color: #999;
+  color: #333;
+}
+
+.healthy-life-slider-arrow:active {
+  transform: scale(0.95);
+}
+
+.healthy-life-slider-arrow-right {
+  background: #e63946;
+  border-color: #e63946;
+  color: #fff;
+}
+
+.healthy-life-slider-arrow-right:hover {
+  background: #d62839;
+  border-color: #d62839;
+  color: #fff;
+}
+
+.healthy-life-slider-arrow-left {
+  background: #ffe5e5;
+  border-color: #ffe5e5;
+  color: #e63946;
+}
+
+.healthy-life-slider-arrow-left:hover {
+  background: #ffd4d4;
+  border-color: #ffd4d4;
+}
+
+.healthy-life-slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.healthy-life-slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #ffb3ba;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.healthy-life-slider-dot:hover {
+  background: #ff9ca3;
+}
+
+.healthy-life-slider-dot.active {
+  width: 30px;
+  border-radius: 5px;
+  background: #E93C50B8 !important;
+}
+
+@media (max-width: 768px) {
+  .healthy-life-section {
+    padding: 60px 15px;
+  }
+
+  .healthy-life-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+
+  .healthy-life-track {
+    gap: 0;
+  }
+
+  .healthy-life-wrapper {
+    width: 100%;
+  }
+
+  .healthy-life-card {
+    flex: 0 0 100%;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .healthy-life-image {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+  }
+
+  .healthy-life-slider-arrow {
+    width: 28px;
+    height: 28px;
+  }
+
+  .healthy-life-slider-navigation {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .healthy-life-section {
+    padding: 40px 0px;
+  }
+
+  .healthy-life-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    padding: 0px 10px;
+  }
+
+  .healthy-life-track {
+    gap: 0;
+  }
+
+  .healthy-life-wrapper {
+    width: 100%;
+  }
+
+  .healthy-life-card {
+    flex: 0 0 100%;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .healthy-life-image {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+  }
+
+  .healthy-life-slider-arrow {
+    width: 24px;
+    height: 24px;
+  }
+
+  .healthy-life-slider-navigation {
+    gap: 12px;
+  }
+}
+
